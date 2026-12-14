@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Deleting the empty matching retains every vertex in a cubic graph and forces routes of length one, so the depth is zero.",
+      "clause": "source-claim",
+      "conclusion": "Lifting adds exactly the cardinality of the deleted matching, and the original order exceeds the reduced order by twice that cardinality.",
+      "definitions": "Each shortcut is a route of length at least two, and admissibility requires matching, protection, connectivity and no bridge.",
+      "dependencies": "Distinct edge IDs preserve parallel edges. Unique route positions ensure that the retained edge partition justifies lifting.",
+      "hypotheses": "The deleted edge set is a matching disjoint from the protected set, and the reduced graph is loopless and cubic.",
+      "nonvacuity": "The identity reduction on the complete graph on four vertices admits the empty matching, giving an actual instance of the implication.",
+      "quantifiers": "The result ranges over both multigraphs, the deleted matching, the protected edge identities, and every reduction certificate meeting the route conditions.",
+      "scope_and_credit": "Observation 4.1 gives this one-step lifting rule. Triangle contraction is a separate reduction used later in the proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31d822c81a5bb30b1fe343305fa388082666d0aab9b58cb0ed718bf974f9331f",
+  "repository": "lean4human/L4H-20261214-061859-2BDA-CubicDegreeTwoSuppressionMatchingLift",
+  "reviewer_operation": "site-review-wJJQS64Tns9rYI3hyNHlAdXMpcfVaenhB07oQuPW0Cw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The result ranges over both multigraphs, the deleted matching, the protected edge identities, and every reduction certificate meeting the route conditions. Each shortcut is a route of length at least two, and admissibility requires matching, protection, connectivity and no bridge. The deleted edge set is a matching disjoint from the protected set, and the reduced graph is loopless and cubic. Lifting adds exactly the cardinality of the deleted matching, and the original order exceeds the reduced order by twice that cardinality. Deleting the empty matching retains every vertex in a cubic graph and forces routes of length one, so the depth is zero. The identity reduction on the complete graph on four vertices admits the empty matching, giving an actual instance of the implication.",
+  "source_digest": "c899e93c8e444a5609cb7160c25cdfdc7150fb5d5b858c8610b8bb699d7ec1f2",
+  "target_id": "proposition"
+}
