@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-061859-2BDA-CubicDegreeTwoSuppressionMatchingLift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "704bb8cfa844f90c306e84856ee966aba43167bb8e25c9643d6c17d46e3a5af9",
+      "source": {
+        "revision": "917dc638dc2a5e9392a7f942567db775365a5903",
+        "path": "README.md",
+        "sha256": "c899e93c8e444a5609cb7160c25cdfdc7150fb5d5b858c8610b8bb699d7ec1f2",
+        "authors": [
+          "Hojin Chu",
+          "Shinya Fujita"
+        ],
+        "locator": "Page 7, Observation 4.1",
+        "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $D$ be a matching avoiding $F$ in a cubic multigraph. If its degree-two reduction is a loopless cubic multigraph, protect the shortcuts and the remaining edges from $F$. Each admissible matching in the reduced graph lifts to an $F$-admissible matching with $|D|$ additional edges, and $2|D|$ vertices were suppressed.",
+          "title": "Lifting protected-edge matchings through degree-two suppression",
+          "value": "This result supplies the precise graph-theoretic assertion stated in observation 4.1."
+        },
+        "zh": {
+          "statement": "设 $D$ 是三正则多重图里避开 $F$ 的匹配，且删去 $D$ 后压缩二度顶点得到无自环三正则多重图。对新图中的捷径和仍保有的 $F$ 边加以保护，每个新图的合格匹配都能提升为原图中避开 $F$ 的合格匹配，增加 $|D|$ 条边。压缩去掉 $2|D|$ 个顶点。",
+          "title": "压缩二度顶点前后的保护边匹配提升",
+          "value": "该条核对原文给出的图论结论及其量词。"
+        }
+      }
+    }
+  }
 }
