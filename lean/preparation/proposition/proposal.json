@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "loopless cubic multigraph",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (G : CubicMultigraph n) (H : CubicMultigraph m),\n    mgLoopless G → mgCubic G → mgLoopless H → mgCubic H →\n    ∀ (F D : Finset (Fin G.edgeCount)), mgMatching G D → Disjoint F D →\n      ∀ reduction : DegreeTwoReduction G D H,\n      ∀ P : Finset (Fin H.edgeCount),\n        (∀ e, e ∈ P ↔ mgShortcut reduction e ∨ ∃ f ∈ F, mgRouteContains reduction e f) →\n        multigraphMatchingLift G H F P D.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-917dc638dc2a5e9392a7f942567db775365a5903",
+  "reading": {
+    "en": {
+      "contribution": "This result supplies the precise graph-theoretic assertion stated in observation 4.1.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "This result supplies the precise graph-theoretic assertion stated in observation 4.1.",
+      "statement": "Let $D$ be a matching avoiding $F$ in a cubic multigraph. If its degree-two reduction is a loopless cubic multigraph, protect the shortcuts and the remaining edges from $F$. Each admissible matching in the reduced graph lifts to an $F$-admissible matching with $|D|$ additional edges, and $2|D|$ vertices were suppressed.",
+      "title": "Lifting protected-edge matchings through degree-two suppression"
+    },
+    "zh": {
+      "contribution": "该条核对原文给出的图论结论及其量词。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "该条核对原文给出的图论结论及其量词。",
+      "statement": "设 $D$ 是三正则多重图里避开 $F$ 的匹配，且删去 $D$ 后压缩二度顶点得到无自环三正则多重图。对新图中的捷径和仍保有的 $F$ 边加以保护，每个新图的合格匹配都能提升为原图中避开 $F$ 的合格匹配，增加 $|D|$ 条边。压缩去掉 $2|D|$ 个顶点。",
+      "title": "压缩二度顶点前后的保护边匹配提升"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BDA-CubicDegreeTwoSuppressionMatchingLift",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "Let $D$ be a matching avoiding $F$ in a cubic multigraph. If its degree-two reduction is a loopless cubic multigraph, protect the shortcuts and the remaining edges from $F$. Each admissible matching in the reduced graph lifts to an $F$-admissible matching with $|D|$ additional edges, and $2|D|$ vertices were suppressed.",
+      "correspondence": "This result supplies the precise graph-theoretic assertion stated in observation 4.1.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules. The Lean model gives distinct identities to parallel edges.",
+      "reviewer": "site-review-wJJQS64Tns9rYI3hyNHlAdXMpcfVaenhB07oQuPW0Cw",
+      "scope": "Page 7, Observation 4.1",
+      "source_statement": "loopless cubic multigraph"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-917dc638dc2a5e9392a7f942567db775365a5903",
+    "reviewer": "site-review-wJJQS64Tns9rYI3hyNHlAdXMpcfVaenhB07oQuPW0Cw",
+    "source_sha256": "c899e93c8e444a5609cb7160c25cdfdc7150fb5d5b858c8610b8bb699d7ec1f2",
+    "target_digest": "704bb8cfa844f90c306e84856ee966aba43167bb8e25c9643d6c17d46e3a5af9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 7, Observation 4.1",
+    "path": "README.md",
+    "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+    "revision": "917dc638dc2a5e9392a7f942567db775365a5903",
+    "sha256": "c899e93c8e444a5609cb7160c25cdfdc7150fb5d5b858c8610b8bb699d7ec1f2"
+  },
+  "source_digest": "c899e93c8e444a5609cb7160c25cdfdc7150fb5d5b858c8610b8bb699d7ec1f2",
+  "sources": {
+    "README.md": {
+      "sha256": "c899e93c8e444a5609cb7160c25cdfdc7150fb5d5b858c8610b8bb699d7ec1f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\nstructure CubicMultigraph (n : ℕ) where\n  edgeCount : ℕ\n  endpoints : Fin edgeCount → Sym2 (Fin n)\n\ndef mgLoopless {n : ℕ} (G : CubicMultigraph n) : Prop :=\n  ∀ e, ¬ (G.endpoints e).IsDiag\n\ndef mgDegree {n : ℕ} (G : CubicMultigraph n) (v : Fin n) : ℕ :=\n  (Finset.univ.filter (fun e => v ∈ G.endpoints e)).card\n\ndef mgCubic {n : ℕ} (G : CubicMultigraph n) : Prop :=\n  ∀ v, mgDegree G v = 3\n\ndef mgMatching {n : ℕ} (G : CubicMultigraph n)\n    (M : Finset (Fin G.edgeCount)) : Prop :=\n  ∀ e ∈ M, ∀ f ∈ M, ∀ v : Fin n, v ∈ G.endpoints e → v ∈ G.endpoints f → e = f\n\ndef mgRetainedDegree {n : ℕ} (G : CubicMultigraph n)\n    (deleted : Finset (Fin G.edgeCount)) (v : Fin n) : ℕ :=\n  (Finset.univ.filter fun e => e ∉ deleted ∧ v ∈ G.endpoints e).card\n\nstructure MultigraphRoute {n : ℕ} (G : CubicMultigraph n) where\n  length : ℕ\n  positive : 0 < length\n  vertex : Fin (length + 1) → Fin n\n  edge : Fin length → Fin G.edgeCount\n  follows : ∀ i, G.endpoints (edge i) = s(vertex i.castSucc, vertex i.succ)\n\nstructure DegreeTwoReduction {n m : ℕ} (G : CubicMultigraph n)\n    (D : Finset (Fin G.edgeCount)) (H : CubicMultigraph m) where\n  retainedVertex : Fin m ≃ {v : Fin n // mgRetainedDegree G D v = 3}\n  route : Fin H.edgeCount → MultigraphRoute G\n  endpointsAgree : ∀ e,\n    Sym2.map (fun v => (retainedVertex v).val) (H.endpoints e) =\n      s((route e).vertex 0, (route e).vertex (Fin.last (route e).length))\n  internalDegree : ∀ (e : Fin H.edgeCount) (i : Fin ((route e).length + 1)),\n    i.val ≠ 0 → i.val ≠ (route e).length → mgRetainedDegree G D ((route e).vertex i) = 2\n  usesRetainedEdges : ∀ e i, (route e).edge i ∉ D\n  partition : ∀ e ∉ D, ∃! position : Σ j : Fin H.edgeCount, Fin (route j).length,\n    (route position.1).edge position.2 = e\n\ndef mgShortcut {n m : ℕ} {G : CubicMultigraph n}\n    {D : Finset (Fin G.edgeCount)} {H : CubicMultigraph m}\n    (reduction : DegreeTwoReduction G D H) (e : Fin H.edgeCount) : Prop :=\n  2 ≤ (reduction.route e).length\n\ndef mgRouteContains {n m : ℕ} {G : CubicMultigraph n}\n    {D : Finset (Fin G.edgeCount)} {H : CubicMultigraph m}\n    (reduction : DegreeTwoReduction G D H) (e : Fin H.edgeCount) (f : Fin G.edgeCount) : Prop :=\n  ∃ i : Fin (reduction.route e).length, (reduction.route e).edge i = f\n\ndef mgRetainedGraph {n : ℕ} (G : CubicMultigraph n)\n    (deleted : Finset (Fin G.edgeCount)) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromEdgeSet (G.endpoints '' {e | e ∉ deleted})\n\ndef mgAdmissible {n : ℕ} (G : CubicMultigraph n)\n    (P M : Finset (Fin G.edgeCount)) : Prop :=\n  mgMatching G M ∧ Disjoint P M ∧ (mgRetainedGraph G M).Connected ∧\n    ∀ e ∉ M, (mgRetainedGraph G (insert e M)).Connected\n\ndef multigraphMatchingLift {n m : ℕ} (G : CubicMultigraph n) (H : CubicMultigraph m)\n    (F : Finset (Fin G.edgeCount)) (P : Finset (Fin H.edgeCount)) (r : ℕ) : Prop :=\n  n = m + 2 * r ∧\n    ∀ N : Finset (Fin H.edgeCount), mgAdmissible H P N →\n      ∃ M : Finset (Fin G.edgeCount), mgAdmissible G F M ∧ M.card = N.card + r\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (G : CubicMultigraph n) (H : CubicMultigraph m),\n    mgLoopless G → mgCubic G → mgLoopless H → mgCubic H →\n    ∀ (F D : Finset (Fin G.edgeCount)), mgMatching G D → Disjoint F D →\n      ∀ reduction : DegreeTwoReduction G D H,\n      ∀ P : Finset (Fin H.edgeCount),\n        (∀ e, e ∈ P ↔ mgShortcut reduction e ∨ ∃ f ∈ F, mgRouteContains reduction e f) →\n        multigraphMatchingLift G H F P D.card\n",
+    "state": "preparing",
+    "target_digest": "704bb8cfa844f90c306e84856ee966aba43167bb8e25c9643d6c17d46e3a5af9"
+  },
+  "target_id": "proposition"
+}
